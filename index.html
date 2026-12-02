@@ -568,6 +568,23 @@ document.getElementById('logoutButton')
   await auth.signOut();
 });
 
+function spawnHearts(isPositive) {
+  const emojis = isPositive
+    ? ['💜', '💙', '🐾', '✨', '😻']
+    : ['💔', '😿', '🥺'];
+
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart-particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 95 + 'vw';
+    el.style.fontSize = (18 + Math.random() * 16) + 'px';
+    el.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2700);
+  }
+}
+
 
 async function changePoints(amount) {
 
