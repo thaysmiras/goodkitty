@@ -569,22 +569,47 @@ document.getElementById('logoutButton')
   await auth.signOut();
 });
 
-function spawnHearts(isPositive) {
+function spawnHearts(amount) {
+  const isPositive = amount > 0;
+  const abs = Math.abs(amount);
+
   const emojis = isPositive
     ? ['💜', '💙', '🐈', '🐈‍⬛', '💕']
     : ['💔', '🐈‍⬛'];
 
-  for (let i = 0; i < 18; i++) {
+  // Define a intensidade da chuva conforme os pontos
+  let count = 8;      // Padrão para 1 ponto (discreto)
+  let maxDelay = 0.3;
+  let extraSize = 0;
+
+  if (abs >= 1000) {
+    count = 85;       // Explosão gigante para 1.000 pontos!
+    maxDelay = 1.2;   // Dura mais tempo caindo/subindo
+    extraSize = 10;   // Emojis maiores
+  } else if (abs >= 100) {
+    count = 40;       // Chuva bem cheia para 100 pontos
+    maxDelay = 0.7;
+    extraSize = 5;
+  } else if (abs >= 50) {
+    count = 24;       // Chuva média para 50 pontos
+    maxDelay = 0.5;
+  } else if (abs >= 10) {
+    count = 14;       // Chuva leve para 10 pontos
+    maxDelay = 0.4;
+  }
+
+  for (let i = 0; i < count; i++) {
     const el = document.createElement('span');
     el.className = 'heart-particle';
     el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
     el.style.left = Math.random() * 95 + 'vw';
-    el.style.fontSize = (18 + Math.random() * 16) + 'px';
-    el.style.animationDelay = (Math.random() * 0.4) + 's';
+    el.style.fontSize = (18 + extraSize + Math.random() * 14) + 'px';
+    el.style.animationDelay = (Math.random() * maxDelay) + 's';
     document.body.appendChild(el);
-    setTimeout(() => el.remove(), 2700);
+    setTimeout(() => el.remove(), 3500);
   }
 }
+
 
 
 
