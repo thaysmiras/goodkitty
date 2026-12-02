@@ -1,0 +1,629 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Good Kitty Points 🐈‍⬛</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#090909;
+      --panel:#141414;
+      --line:#292929;
+      --muted:#929292;
+      --white:#f5f5f5;
+      --green:#9bd6a8;
+      --red:#e69a9a;
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      background:radial-gradient(ellipse at 50% -20%,#242424 0%,var(--bg) 55%);
+      color:var(--white);
+      font-family:Inter,system-ui,sans-serif;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .wrap { width:min(100%,460px); }
+
+    .brand {
+      text-align:center;
+      margin-bottom:24px;
+    }
+
+    .cat {
+      font-size:32px;
+      display:block;
+      margin-bottom:8px;
+    }
+
+    h1 {
+      font-size:25px;
+      margin:0;
+    }
+
+    .sub {
+      color:var(--muted);
+      font-size:13px;
+      margin-top:7px;
+    }
+
+    .panel {
+      background:rgba(20,20,20,.96);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:23px;
+      box-shadow:0 18px 60px #0008;
+    }
+
+    label {
+      display:block;
+      font-size:12px;
+      color:#bdbdbd;
+      margin:15px 0 7px;
+    }
+
+    input {
+      width:100%;
+      border:1px solid #333;
+      border-radius:12px;
+      padding:13px 14px;
+      background:#0c0c0c;
+      color:white;
+      font:inherit;
+      outline:none;
+    }
+
+    input:focus { border-color:#777; }
+
+    button {
+      font:inherit;
+      cursor:pointer;
+      border:1px solid #333;
+      border-radius:12px;
+      padding:12px 10px;
+      color:white;
+      background:#202020;
+      transition:.15s;
+    }
+
+    button:hover {
+      background:#2b2b2b;
+      transform:translateY(-1px);
+    }
+
+    button:disabled {
+      opacity:.5;
+      cursor:wait;
+      transform:none;
+    }
+
+    .primary {
+      width:100%;
+      margin-top:20px;
+      background:#eee;
+      color:#111;
+      border-color:#eee;
+      font-weight:700;
+    }
+
+    .primary:hover { background:#d8d8d8; }
+
+    .error {
+      color:#f0a0a0;
+      font-size:13px;
+      min-height:18px;
+      margin-top:12px;
+    }
+
+    .topline {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .user {
+      color:#aaa;
+      font-size:13px;
+    }
+
+    .logout {
+      padding:8px 11px;
+      font-size:12px;
+    }
+
+    .scores {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:22px;
+    }
+
+    .scorebox {
+      min-width:0;
+      padding:20px 9px;
+      text-align:center;
+      border:1px solid #303030;
+      border-radius:17px;
+      background:linear-gradient(145deg,#1c1c1c,#101010);
+    }
+
+    .scorelabel {
+      color:#aaa;
+      font-size:11px;
+      letter-spacing:.10em;
+      font-weight:700;
+    }
+
+    .score {
+      font-size:34px;
+      line-height:1.2;
+      font-weight:800;
+      margin:12px 0 5px;
+      overflow-wrap:anywhere;
+    }
+
+    .unit {
+      color:#aaa;
+      font-size:10px;
+    }
+
+    .section {
+      color:#aaa;
+      font-size:11px;
+      letter-spacing:.12em;
+      font-weight:700;
+      margin:23px 0 10px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:9px;
+    }
+
+    .add {
+      color:var(--green);
+      border-color:#294332;
+      background:#142018;
+      font-weight:700;
+    }
+
+    .remove {
+      color:var(--red);
+      border-color:#492b2b;
+      background:#211515;
+      font-weight:700;
+    }
+
+    .foot {
+      color:#666;
+      font-size:11px;
+      text-align:center;
+      margin-top:17px;
+    }
+
+    .hidden { display:none !important; }
+
+    @media(max-width:380px) {
+      .panel { padding:18px; }
+      .score { font-size:27px; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <header class="brand">
+    <span class="cat">🐈‍</span>
+    <h1>Good Kitty Points</h1>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginPanel" class="panel">
+    <div style="font-weight:700;font-size:17px">Entrar</div>
+    <div class="sub">Acesse sua conta.</div>
+
+    <form id="loginForm">
+      <label for="username">Nome</label>
+      <input id="username"
+        autocomplete="username"
+        placeholder="thay ou marcy"
+        required>
+
+      <label for="password">Senha</label>
+      <input id="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Sua senha"
+        required>
+
+      <button class="primary" id="loginButton" type="submit">
+        Entrar 🐾
+      </button>
+
+      <div id="loginError" class="error" role="alert"></div>
+    </form>
+  </section>
+
+
+  <section id="appPanel" class="panel hidden">
+
+    <div class="topline">
+      <div>
+        <div style="font-weight:700">
+          Olá, <span id="displayName">gatinha</span> 🐱
+        </div>
+        <div class="user">Me da ponto amor</div>
+      </div>
+
+      <button id="logoutButton" class="logout" type="button">
+        Sair
+      </button>
+    </div>
+
+    
+    <div class="scores">
+
+      <div class="scorebox">
+        <div class="scorelabel">🐈 THAY</div>
+        <div id="thayScore" class="score">0</div>
+        <div class="unit">GOOD KITTY POINTS</div>
+      </div>
+
+      <div class="scorebox">
+        <div class="scorelabel">🐈‍ MARCY</div>
+        <div id="marcyScore" class="score">0</div>
+        <div class="unit">GOOD KITTY POINTS</div>
+      </div>
+
+    </div>
+
+    <!-- BOTÕES PARA A OUTRA PESSOA -->
+    <div class="section" id="actionTitle">
+      DAR PONTOS
+    </div>
+
+    <div class="grid" id="addGrid"></div>
+
+    <div class="section" id="removeTitle">
+      REMOVER PONTOS
+    </div>
+
+    <div class="grid" id="removeGrid"></div>
+
+    <div id="appError" class="error" role="alert"></div>
+
+  </section>
+
+  <div class="foot">GOOD KITTY POINTS · 🖤</div>
+
+</main>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+
+// CONFIGURAÇÃO ORIGINAL DO SEU FIREBASE
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCy1O2amEjF52UkHpgQfUn1yQdSraOC6E0",
+  authDomain: "tharcy-73433.firebaseapp.com",
+  projectId: "tharcy-73433",
+  storageBucket: "tharcy-73433.firebasestorage.app",
+  messagingSenderId: "545847693648",
+  appId: "1:545847693648:web:4051d20eb775520a7e9c55",
+  measurementId: "G-Q3MT7R99B5"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// CONTAS
+
+const aliases = {
+  thay: 'thay@goodkittypoints.app',
+  marcy: 'marcy@goodkittypoints.app'
+};
+
+// ELEMENTOS
+
+const loginPanel = document.getElementById('loginPanel');
+const appPanel = document.getElementById('appPanel');
+const loginError = document.getElementById('loginError');
+const appError = document.getElementById('appError');
+
+const thayScore = document.getElementById('thayScore');
+const marcyScore = document.getElementById('marcyScore');
+
+let currentUser = null;
+let currentName = '';
+let targetName = '';
+let unsubscribeScores = [];
+
+// FORMATAR PONTOS
+
+function formatPoints(value) {
+  return Number(value || 0).toLocaleString('pt-BR');
+}
+
+// ERROS
+
+function friendlyError(error) {
+  if (
+    error.code === 'auth/invalid-credential' ||
+    error.code === 'auth/wrong-password' ||
+    error.code === 'auth/user-not-found'
+  ) {
+    return 'Nome ou senha incorretos.';
+  }
+
+  if (error.code === 'permission-denied') {
+    return 'Acesso negado. Confira as regras do Firestore.';
+  }
+
+  if (error.code === 'auth/too-many-requests') {
+    return 'Muitas tentativas. Tente novamente mais tarde.';
+  }
+
+  return error.message || 'Não foi possível concluir a operação.';
+}
+
+// MOSTRAR LOGIN
+
+function showLogin() {
+  stopListeners();
+
+  loginPanel.classList.remove('hidden');
+  appPanel.classList.add('hidden');
+
+  currentUser = null;
+  currentName = '';
+  targetName = '';
+}
+
+// MOSTRAR PAINEL
+
+function showApp() {
+  loginPanel.classList.add('hidden');
+  appPanel.classList.remove('hidden');
+
+  document.getElementById('displayName').textContent =
+    currentName.charAt(0).toUpperCase() + currentName.slice(1);
+
+  document.getElementById('actionTitle').textContent =
+    'DAR PONTOS PARA ' + targetName.toUpperCase();
+
+  document.getElementById('removeTitle').textContent =
+    'REMOVER PONTOS DE ' + targetName.toUpperCase();
+}
+
+// PARAR SINCRONIZAÇÃO ANTERIOR
+
+function stopListeners() {
+  unsubscribeScores.forEach(unsubscribe => unsubscribe());
+  unsubscribeScores = [];
+}
+
+// ESCUTAR OS DOIS SALDOS EM TEMPO REAL
+
+function listenScores() {
+  stopListeners();
+
+  function listenTo(name, element) {
+    const ref = db.collection('scores').doc(name);
+
+    const unsubscribe = ref.onSnapshot(
+      snapshot => {
+        const points = snapshot.exists
+          ? snapshot.data().points
+          : 0;
+
+        element.textContent = formatPoints(points);
+      },
+      error => {
+        appError.textContent = friendlyError(error);
+      }
+    );
+
+    unsubscribeScores.push(unsubscribe);
+  }
+
+  listenTo('thay', thayScore);
+  listenTo('marcy', marcyScore);
+}
+
+// LOGIN AUTOMÁTICO / ESTADO DA CONTA
+
+auth.onAuthStateChanged(user => {
+
+  if (!user) {
+    showLogin();
+    return;
+  }
+
+  const email = (user.email || '').toLowerCase();
+
+  if (email === aliases.thay) {
+    currentName = 'thay';
+    targetName = 'marcy';
+  } else if (email === aliases.marcy) {
+    currentName = 'marcy';
+    targetName = 'thay';
+  } else {
+    auth.signOut();
+    return;
+  }
+
+  currentUser = user;
+
+  appError.textContent = '';
+
+  showApp();
+  listenScores();
+});
+
+// FORMULÁRIO DE LOGIN
+
+document.getElementById('loginForm')
+.addEventListener('submit', async event => {
+
+  event.preventDefault();
+
+  loginError.textContent = '';
+
+  const name = document.getElementById('username')
+    .value.trim().toLowerCase();
+
+  const password = document.getElementById('password').value;
+
+  if (!aliases[name]) {
+    loginError.textContent = 'Use o nome thay ou marcy.';
+    return;
+  }
+
+  const button = document.getElementById('loginButton');
+
+  button.disabled = true;
+
+  try {
+    await auth.signInWithEmailAndPassword(
+      aliases[name],
+      password
+    );
+  } catch (error) {
+    loginError.textContent = friendlyError(error);
+  } finally {
+    button.disabled = false;
+  }
+
+});
+
+// SAIR
+
+document.getElementById('logoutButton')
+.addEventListener('click', async () => {
+  await auth.signOut();
+});
+
+// ALTERAR PONTOS DA OUTRA PESSOA
+
+async function changePoints(amount) {
+
+  if (!currentUser || !targetName) return;
+
+  appError.textContent = '';
+
+  const buttons = document.querySelectorAll(
+    '#addGrid button, #removeGrid button'
+  );
+
+  buttons.forEach(button => button.disabled = true);
+
+  try {
+
+    // IMPORTANTE:
+    // O documento alterado é sempre o da OUTRA pessoa.
+
+    const ref = db.collection('scores').doc(targetName);
+
+    await db.runTransaction(async transaction => {
+
+      const snapshot = await transaction.get(ref);
+
+      const oldPoints = snapshot.exists
+        ? Number(snapshot.data().points || 0)
+        : 0;
+
+      const newPoints = oldPoints + amount;
+
+      if (!Number.isSafeInteger(newPoints)) {
+        throw new Error('Pontuação máxima permitida atingida.');
+      }
+
+      transaction.set(ref, {
+        points: newPoints
+      });
+
+    });
+
+    // O onSnapshot atualizará os dois painéis automaticamente.
+
+  } catch (error) {
+
+    appError.textContent = friendlyError(error);
+
+  } finally {
+
+    buttons.forEach(button => button.disabled = false);
+
+  }
+
+}
+
+// CRIAR BOTÕES
+
+function makeButtons(targetId, values, className, sign) {
+
+  const container = document.getElementById(targetId);
+
+  values.forEach(value => {
+
+    const button = document.createElement('button');
+
+    const amount = sign * value;
+
+    button.className = className;
+    button.type = 'button';
+
+    button.textContent =
+      (amount > 0 ? '+' : '') +
+      amount +
+      (Math.abs(amount) === 1
+        ? ' Good Kitty Point'
+        : ' Good Kitty Points');
+
+    button.addEventListener('click', () => {
+      changePoints(amount);
+    });
+
+    container.appendChild(button);
+
+  });
+
+}
+
+// BOTÕES DE ADIÇÃO E REMOÇÃO
+
+makeButtons(
+  'addGrid',
+  [1, 10, 50, 100, 1000],
+  'add',
+  1
+);
+
+makeButtons(
+  'removeGrid',
+  [1, 10, 50, 100, 1000],
+  'remove',
+  -1
+);
+
+</script>
+</body>
+</html>
