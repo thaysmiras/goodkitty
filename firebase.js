@@ -8,16 +8,40 @@ const firebaseConfig = {
     measurementId: "G-Q3MT7R99B5"
 };
 
-if (typeof firebase !== 'undefined') {
-    firebase.initializeApp(firebaseConfig);
-} else {
-    console.error("As bibliotecas do Firebase não carregaram antes do firebase.js!");
-}
-
-const auth = typeof firebase !== 'undefined' ? firebase.auth() : null;
-const db = typeof firebase !== 'undefined' ? firebase.firestore() : null;
-
 const aliases = {
     thay: 'thay@goodkittypoints.app',
     marcy: 'marcy@goodkittypoints.app'
 };
+
+let auth = null;
+let db = null;
+
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Falha ao baixar: ' + src));
+    document.head.appendChild(s);
+    });
+}
+
+async function initFirebase() {
+    try {
+    await loadScript('https://gstatic.com');
+    await loadScript('https://gstatic.com');
+    await loadScript('https://gstatic.com');
+
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+
+    iniciarApp(); // Só inicia o app.js depois que tudo estiver pronto!
+    } catch (err) {
+    console.error(err);
+    document.getElementById('loginError').textContent =
+        'Erro ao conectar com o Firebase. Verifique sua internet ou desative bloqueadores de anúncio.';
+    }
+}
+
+initFirebase();

@@ -142,30 +142,33 @@ function listenScores() {
     });
 }
 
-auth.onAuthStateChanged(user => {
+function iniciarApp() {
+    auth.onAuthStateChanged(user => {
     if (!user) {
-    showLogin();
-    return;
+        showLogin();
+        return;
     }
 
     const email = (user.email || '').toLowerCase();
 
     if (email === aliases.thay) {
-    currentName = 'thay';
-    targetName = 'marcy';
+        currentName = 'thay';
+        targetName = 'marcy';
     } else if (email === aliases.marcy) {
-    currentName = 'marcy';
-    targetName = 'thay';
+        currentName = 'marcy';
+        targetName = 'thay';
     } else {
-    auth.signOut();
-    return;
+        auth.signOut();
+        return;
     }
 
     currentUser = user;
     appError.textContent = '';
     showApp();
     listenScores();
-});
+    });
+}
+
 
 document.getElementById('loginForm').addEventListener('submit', async event => {
     event.preventDefault();
