@@ -448,15 +448,26 @@ function showApp() {
   loginPanel.classList.add('hidden');
   appPanel.classList.remove('hidden');
 
-  document.getElementById('displayName').textContent =
-    currentName.charAt(0).toUpperCase() + currentName.slice(1);
+  const displayNameEl = document.getElementById('displayName');
+  const actionTitleEl = document.getElementById('actionTitle');
+  const removeTitleEl = document.getElementById('removeTitle');
 
-  document.getElementById('actionTitle').textContent =
-    'DAR PONTOS PARA ' + targetName.toUpperCase();
+  if (displayNameEl) {
+    displayNameEl.textContent =
+      currentName.charAt(0).toUpperCase() + currentName.slice(1);
+  }
 
-  document.getElementById('removeTitle').textContent =
-    'REMOVER PONTOS DE ' + targetName.toUpperCase();
+  if (actionTitleEl) {
+    actionTitleEl.textContent =
+      '💜 DAR PONTOS PARA ' + targetName.toUpperCase();
+  }
+
+  if (removeTitleEl) {
+    removeTitleEl.textContent =
+      '💔 REMOVER PONTOS DE ' + targetName.toUpperCase();
+  }
 }
+
 
 
 function stopListeners() {
