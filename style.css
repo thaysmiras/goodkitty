@@ -227,66 +227,66 @@ button:disabled {
 }
 
 .remove:hover {
-  background: linear-gradient(145deg, rgba(134, 25, 143, 0.45), rgba(74, 20, 96, 0.55));
-  border-color: rgba(232, 121, 249, 0.5);
+    background: linear-gradient(145deg, rgba(134, 25, 143, 0.45), rgba(74, 20, 96, 0.55));
+    border-color: rgba(232, 121, 249, 0.5);
 }
 
 .foot {
-  color:#666;
-  font-size:11px;
-  text-align:center;
-  margin-top:17px;
+    color:#666;
+    font-size:11px;
+    text-align:center;
+    margin-top:17px;
 }
 
 .hidden { display:none !important; }
 
 .heart-particle {
-  position: fixed;
-  bottom: -20px;
-  pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
-  z-index: 9999;
-  animation: floatUp 2.2s ease-out forwards;
+    position: fixed;
+    bottom: -20px;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    z-index: 9999;
+    animation: floatUp 2.2s ease-out forwards;
 }
 
 .modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.78);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  z-index: 1000;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 1000;
 }
 
 .modal-card {
-  width: min(100%, 380px);
-  background:
+    width: min(100%, 380px);
+    background:
     linear-gradient(#141414, #141414) padding-box,
     linear-gradient(135deg, #7c3aed 0%, #9333ea 68%, #2563eb 100%) border-box;
-  border: 1.5px solid transparent;
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    border: 1.5px solid transparent;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
 }
 
 .modal-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
 }
 
 .modal-actions .primary {
-  margin-top: 0;
+    margin-top: 0;
 }
 
 .history-panel {
   position: fixed;
-  top: 24px;
+  top: 50%;
   right: 160px;
   width: 310px;
   max-height: calc(100vh - 48px);
@@ -300,6 +300,7 @@ button:disabled {
   padding: 18px;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
   z-index: 100;
+  transform: translateY(-50%);
 }
 
 .history-list {
