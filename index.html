@@ -542,22 +542,23 @@ function friendlyError(error) {
 }
 
 
+let pendingAmount = null;
+let unsubscribeHistory = null;
+
 function showLogin() {
   stopListeners();
-
   loginPanel.classList.remove('hidden');
   appPanel.classList.add('hidden');
-
+  document.getElementById('historyPanel').classList.add('hidden');
   currentUser = null;
   currentName = '';
   targetName = '';
 }
 
-// MOSTRAR PAINEL
-
 function showApp() {
   loginPanel.classList.add('hidden');
   appPanel.classList.remove('hidden');
+  document.getElementById('historyPanel').classList.remove('hidden');
 
   const displayNameEl = document.getElementById('displayName');
   const actionTitleEl = document.getElementById('actionTitle');
@@ -567,25 +568,24 @@ function showApp() {
     displayNameEl.textContent =
       currentName.charAt(0).toUpperCase() + currentName.slice(1);
   }
-
   if (actionTitleEl) {
     actionTitleEl.textContent =
-      '💜 DAR PONTOS PRO SEU GATINHO';
+      '💜 DAR PONTOS PARA ' + targetName.toUpperCase();
   }
-
   if (removeTitleEl) {
     removeTitleEl.textContent =
-      '💔 REMOVER PONTOS DO SEU AMOR :(';
+      '💔 REMOVER PONTOS DE ' + targetName.toUpperCase();
   }
 }
-
-
 
 function stopListeners() {
   unsubscribeScores.forEach(unsubscribe => unsubscribe());
   unsubscribeScores = [];
+  if (unsubscribeHistory) {
+    unsubscribeHistory();
+    unsubscribeHistory = null;
+  }
 }
-
 
 function listenScores() {
   stopListeners();
@@ -599,7 +599,7 @@ function listenScores() {
         element.textContent = formatPoints(points);
 
         if (statusElement) {
-          statusElement.textContent = points > 10 ? 'Bom gatinho' : 'Gatinho mal';
+          statusElement.textContent = points > 10 ? 'bom gatinho' : 'gatinho mal';
         }
       },
       error => {
@@ -612,12 +612,46 @@ function listenScores() {
 
   listenTo('thay', thayScore, document.getElementById('thayStatus'));
   listenTo('marcy', marcyScore, document.getElementById('marcyStatus'));
+
+  // Escuta o histórico em tempo real
+  unsubscribeHistory = db.collection('history')
+    .orderBy('createdAt', 'desc')
+    .limit(30)
+    .onSnapshot(snapshot => {
+      const list = document.getElementById('historyList');
+      if (!list) return;
+
+      if (snapshot.empty) {
+        list.innerHTML = '<div style="color:#777; font-size:12px;">Nenhum registro ainda.</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const isGain = data.amount > 0;
+        const abs = Math.abs(data.amount);
+        const sinal = isGain ? `+${data.amount}` : `${data.amount}`;
+        const palavra = abs === 1 ? 'ponto' : 'pontos';
+        const acao = isGain ? 'ganhou' : 'perdeu';
+
+        const item = document.createElement('div');
+        item.className = 'history-item';
+
+        const bold = document.createElement('strong');
+        bold.className = isGain ? 'gain' : 'loss';
+        bold.textContent = `${data.target} ${acao} ${sinal} ${palavra}`;
+
+        item.appendChild(bold);
+        item.appendChild(document.createTextNode(` = ${data.reason}`));
+        list.appendChild(item);
+      });
+    }, error => {
+      console.error('Erro no histórico:', error);
+    });
 }
 
-
-
 auth.onAuthStateChanged(user => {
-
   if (!user) {
     showLogin();
     return;
@@ -637,24 +671,16 @@ auth.onAuthStateChanged(user => {
   }
 
   currentUser = user;
-
   appError.textContent = '';
-
   showApp();
   listenScores();
 });
 
-
-document.getElementById('loginForm')
-.addEventListener('submit', async event => {
-
+document.getElementById('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
-
   loginError.textContent = '';
 
-  const name = document.getElementById('username')
-    .value.trim().toLowerCase();
-
+  const name = document.getElementById('username').value.trim().toLowerCase();
   const password = document.getElementById('password').value;
 
   if (!aliases[name]) {
@@ -663,25 +689,18 @@ document.getElementById('loginForm')
   }
 
   const button = document.getElementById('loginButton');
-
   button.disabled = true;
 
   try {
-    await auth.signInWithEmailAndPassword(
-      aliases[name],
-      password
-    );
+    await auth.signInWithEmailAndPassword(aliases[name], password);
   } catch (error) {
     loginError.textContent = friendlyError(error);
   } finally {
     button.disabled = false;
   }
-
 });
 
-
-document.getElementById('logoutButton')
-.addEventListener('click', async () => {
+document.getElementById('logoutButton').addEventListener('click', async () => {
   await auth.signOut();
 });
 
@@ -725,7 +744,45 @@ function spawnHearts(amount) {
   }
 }
 
-async function changePoints(amount) {
+// Abre a caixa de justificativa no centro da tela
+function openReasonModal(amount) {
+  pendingAmount = amount;
+  const modal = document.getElementById('reasonModal');
+  const title = document.getElementById('modalTitle');
+  const sub = document.getElementById('modalSub');
+  const input = document.getElementById('reasonInput');
+
+  const sinal = amount > 0 ? `+${amount}` : `${amount}`;
+  title.textContent = `${sinal} pontos para ${targetName}`;
+  sub.textContent = amount > 0
+    ? 'Por que merece ganhar pontos? 💜'
+    : 'O que aprontou para perder pontos? 💔';
+
+  input.value = '';
+  modal.classList.remove('hidden');
+  setTimeout(() => input.focus(), 50);
+}
+
+document.getElementById('cancelReasonBtn').addEventListener('click', () => {
+  pendingAmount = null;
+  document.getElementById('reasonModal').classList.add('hidden');
+});
+
+document.getElementById('reasonForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (pendingAmount === null) return;
+
+  const reason = document.getElementById('reasonInput').value.trim();
+  if (!reason) return;
+
+  const amountToApply = pendingAmount;
+  pendingAmount = null;
+  document.getElementById('reasonModal').classList.add('hidden');
+
+  await changePoints(amountToApply, reason);
+});
+
+async function changePoints(amount, reason) {
   if (!currentUser || !targetName) return;
   appError.textContent = '';
 
@@ -745,6 +802,14 @@ async function changePoints(amount) {
       }
 
       transaction.set(ref, { points: newPoints });
+    });
+
+    // Salva a linha no histórico
+    await db.collection('history').add({
+      target: targetName,
+      amount: amount,
+      reason: reason,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
     spawnHearts(amount);
@@ -772,7 +837,7 @@ function makeButtons(targetId, values, className, sign) {
       (amount > 0 ? ' :)' : ' :(');
 
     button.addEventListener('click', () => {
-      changePoints(amount);
+      openReasonModal(amount);
     });
 
     container.appendChild(button);
