@@ -212,19 +212,38 @@
       gap:9px;
     }
 
+        button:active {
+      transform:scale(0.96);
+    }
+
     .add {
-      color:var(--green);
-      border-color:#294332;
-      background:#142018;
+      color:#a7f3d0;
+      border-color:rgba(52, 211, 153, 0.35);
+      background:linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(6, 78, 59, 0.25));
       font-weight:700;
+      border-radius:14px;
+      font-size:12px;
+    }
+
+    .add:hover {
+      background:linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 78, 59, 0.35));
+      box-shadow:0 4px 12px rgba(16, 185, 129, 0.2);
     }
 
     .remove {
-      color:var(--red);
-      border-color:#492b2b;
-      background:#211515;
+      color:#fecaca;
+      border-color:rgba(248, 113, 113, 0.35);
+      background:linear-gradient(145deg, rgba(239, 68, 68, 0.18), rgba(127, 29, 29, 0.25));
       font-weight:700;
+      border-radius:14px;
+      font-size:12px;
     }
+
+    .remove:hover {
+      background:linear-gradient(145deg, rgba(239, 68, 68, 0.28), rgba(127, 29, 29, 0.35));
+      box-shadow:0 4px 12px rgba(239, 68, 68, 0.2);
+    }
+
 
     .foot {
       color:#666;
