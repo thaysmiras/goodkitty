@@ -259,6 +259,88 @@
       z-index: 9999;
       animation: floatUp 2.2s ease-out forwards;
     }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: min(100%, 380px);
+      background:
+        linear-gradient(#141414, #141414) padding-box,
+        linear-gradient(135deg, #7c3aed 0%, #9333ea 68%, #2563eb 100%) border-box;
+      border: 1.5px solid transparent;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-actions .primary {
+      margin-top: 0;
+    }
+
+    .history-panel {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      width: 310px;
+      max-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(#141414, #141414) padding-box,
+        linear-gradient(135deg, #7c3aed 0%, #9333ea 68%, #2563eb 100%) border-box;
+      border: 1.5px solid transparent;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+      z-index: 100;
+    }
+
+    .history-list {
+      margin-top: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      color: #e5e7eb;
+    }
+
+    .history-item strong.gain { color: #c4b5fd; }
+    .history-item strong.loss { color: #f5d0fe; }
+
+    @media (max-width: 1120px) {
+      .history-panel {
+        position: static;
+        width: min(100%, 460px);
+        max-height: 320px;
+        margin-top: 18px;
+      }
+    }
+
 
     @keyframes floatUp {
       0% {
