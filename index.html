@@ -57,7 +57,7 @@
     }
 
     .panel {
-      background:#7E00CC;
+      background:rgba(20,20,20,.96);
       border:1px solid var(--line);
       border-radius:22px;
       padding:23px;
@@ -106,16 +106,21 @@
       transform:none;
     }
 
-    .primary {
-      width:100%;
-      margin-top:20px;
-      background:#eee;
-      color:#111;
-      border-color:#eee;
-      font-weight:700;
+        .primary {
+      width: 100%;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #7c3aed, #2563eb); /* Degradê Roxo -> Azul */
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35); /* Brilho suave em volta */
     }
 
-    .primary:hover { background:#d8d8d8; }
+    .primary:hover {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6); /* Fica mais claro ao passar o mouse */
+      transform: translateY(-1px);
+    }
+
 
     .error {
       color:#f0a0a0;
