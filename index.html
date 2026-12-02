@@ -310,14 +310,12 @@
 
 </main>
 
-<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
 
-// CONFIGURAÇÃO ORIGINAL DO SEU FIREBASE
 
 const firebaseConfig = {
   apiKey: "AIzaSyCy1O2amEjF52UkHpgQfUn1yQdSraOC6E0",
@@ -341,7 +339,6 @@ const aliases = {
   marcy: 'marcy@goodkittypoints.app'
 };
 
-// ELEMENTOS
 
 const loginPanel = document.getElementById('loginPanel');
 const appPanel = document.getElementById('appPanel');
@@ -356,13 +353,9 @@ let currentName = '';
 let targetName = '';
 let unsubscribeScores = [];
 
-// FORMATAR PONTOS
-
 function formatPoints(value) {
   return Number(value || 0).toLocaleString('pt-BR');
 }
-
-// ERROS
 
 function friendlyError(error) {
   if (
@@ -384,7 +377,6 @@ function friendlyError(error) {
   return error.message || 'Não foi possível concluir a operação.';
 }
 
-// MOSTRAR LOGIN
 
 function showLogin() {
   stopListeners();
@@ -413,14 +405,12 @@ function showApp() {
     'REMOVER PONTOS DE ' + targetName.toUpperCase();
 }
 
-// PARAR SINCRONIZAÇÃO ANTERIOR
 
 function stopListeners() {
   unsubscribeScores.forEach(unsubscribe => unsubscribe());
   unsubscribeScores = [];
 }
 
-// ESCUTAR OS DOIS SALDOS EM TEMPO REAL
 
 function listenScores() {
   stopListeners();
@@ -448,7 +438,6 @@ function listenScores() {
   listenTo('marcy', marcyScore);
 }
 
-// LOGIN AUTOMÁTICO / ESTADO DA CONTA
 
 auth.onAuthStateChanged(user => {
 
@@ -478,7 +467,6 @@ auth.onAuthStateChanged(user => {
   listenScores();
 });
 
-// FORMULÁRIO DE LOGIN
 
 document.getElementById('loginForm')
 .addEventListener('submit', async event => {
@@ -493,7 +481,7 @@ document.getElementById('loginForm')
   const password = document.getElementById('password').value;
 
   if (!aliases[name]) {
-    loginError.textContent = 'Use o nome thay ou marcy.';
+    loginError.textContent = 'Orra mor errou seu nome.';
     return;
   }
 
@@ -514,14 +502,12 @@ document.getElementById('loginForm')
 
 });
 
-// SAIR
 
 document.getElementById('logoutButton')
 .addEventListener('click', async () => {
   await auth.signOut();
 });
 
-// ALTERAR PONTOS DA OUTRA PESSOA
 
 async function changePoints(amount) {
 
@@ -537,8 +523,6 @@ async function changePoints(amount) {
 
   try {
 
-    // IMPORTANTE:
-    // O documento alterado é sempre o da OUTRA pessoa.
 
     const ref = db.collection('scores').doc(targetName);
 
@@ -562,7 +546,6 @@ async function changePoints(amount) {
 
     });
 
-    // O onSnapshot atualizará os dois painéis automaticamente.
 
   } catch (error) {
 
@@ -576,7 +559,6 @@ async function changePoints(amount) {
 
 }
 
-// CRIAR BOTÕES
 
 function makeButtons(targetId, values, className, sign) {
 
@@ -608,7 +590,6 @@ function makeButtons(targetId, values, className, sign) {
 
 }
 
-// BOTÕES DE ADIÇÃO E REMOÇÃO
 
 makeButtons(
   'addGrid',
