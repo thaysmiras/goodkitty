@@ -57,12 +57,15 @@
     }
 
     .panel {
-      background:rgba(20,20,20,.96);
-      border:1px solid var(--line);
+      background:
+        linear-gradient(#141414, #141414) padding-box,
+        linear-gradient(135deg, #7c3aed 0%, #9333ea 68%, #2563eb 100%) border-box;
+      border:1.5px solid transparent;
       border-radius:22px;
       padding:23px;
-      box-shadow:0 18px 60px #0008;
+      box-shadow:0 18px 60px rgba(0, 0, 0, 0.6);
     }
+
 
     label {
       display:block;
