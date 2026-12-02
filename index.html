@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -5,7 +6,354 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
   <title>Good Kitty Points 🐈‍⬛</title>
-  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#090909;
+      --panel:#141414;
+      --line:#292929;
+      --muted:#929292;
+      --white:#f5f5f5;
+      --green:#9bd6a8;
+      --red:#e69a9a;
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      background:radial-gradient(ellipse at 50% -20%,#242424 0%,var(--bg) 55%);
+      color:var(--white);
+      font-family:Inter,system-ui,sans-serif;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .wrap { width:min(100%,460px); }
+
+    .brand {
+      text-align:center;
+      margin-bottom:24px;
+    }
+
+    .cat {
+      font-size:32px;
+      display:block;
+      margin-bottom:8px;
+    }
+
+    h1 {
+      font-size:25px;
+      margin:0;
+    }
+
+    .sub {
+      color:var(--muted);
+      font-size:13px;
+      margin-top:7px;
+    }
+
+    .panel {
+      background:
+        linear-gradient(#141414, #141414) padding-box,
+        linear-gradient(135deg, #7c3aed 0%, #9333ea 68%, #2563eb 100%) border-box;
+      border:1.5px solid transparent;
+      border-radius:22px;
+      padding:23px;
+      box-shadow:0 18px 60px rgba(0, 0, 0, 0.6);
+    }
+
+
+    label {
+      display:block;
+      font-size:12px;
+      color:#bdbdbd;
+      margin:15px 0 7px;
+    }
+
+    input {
+      width:100%;
+      border:1px solid #333;
+      border-radius:12px;
+      padding:13px 14px;
+      background:#0c0c0c;
+      color:white;
+      font:inherit;
+      outline:none;
+    }
+
+    input:focus { border-color:#777; }
+
+    button {
+      font:inherit;
+      cursor:pointer;
+      border:1px solid #333;
+      border-radius:12px;
+      padding:12px 10px;
+      color:white;
+      background:#202020;
+      transition:.15s;
+    }
+
+    button:hover {
+      background:#2b2b2b;
+      transform:translateY(-1px);
+    }
+
+    button:disabled {
+      opacity:.5;
+      cursor:wait;
+      transform:none;
+    }
+
+    .primary {
+      width: 100%;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 65%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45);
+    }
+
+    .primary:hover {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 65%, #3b82f6 100%);
+      transform: translateY(-1px);
+    }
+
+
+
+    .error {
+      color:#f0a0a0;
+      font-size:13px;
+      min-height:18px;
+      margin-top:12px;
+    }
+
+    .topline {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .user {
+      color:#aaa;
+      font-size:13px;
+    }
+
+    .logout {
+      padding:8px 11px;
+      font-size:12px;
+    }
+
+    .scores {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:22px;
+    }
+    .scorebox {
+      min-width: 0;
+      padding: 20px 9px;
+      text-align: center;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(59, 130, 246, 0.25) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .scorebox:hover {
+      transform: translateY(-2px);
+      border-color: rgba(96, 165, 250, 0.75);
+    }
+
+    .score {
+      font-size: 36px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin: 10px 0 5px;
+      overflow-wrap: anywhere;
+      background: linear-gradient(135deg, #e9d5ff 15%, #93c5fd 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .unit {
+      color: #93c5fd; 
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+
+    .section {
+      color:#aaa;
+      font-size:11px;
+      letter-spacing:.12em;
+      font-weight:700;
+      margin:23px 0 10px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:9px;
+    }
+
+        button:active {
+      transform:scale(0.96);
+    }
+    .add {
+      color: #ffffff;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.65) 0%, rgba(139, 92, 246, 0.6) 45%, rgba(37, 99, 235, 0.75) 100%);
+      font-weight: 700;
+      border-radius: 14px;
+      font-size: 12px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .add:hover {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.85) 0%, rgba(147, 51, 234, 0.8) 45%, rgba(59, 130, 246, 0.9) 100%);
+      border-color: rgba(147, 197, 253, 0.7);
+    }
+
+
+    .remove {
+      color: #f5d0fe;
+      border: 1px solid rgba(217, 70, 239, 0.28);
+      background: linear-gradient(145deg, rgba(112, 26, 117, 0.32), rgba(49, 16, 66, 0.45));
+      font-weight: 700;
+      border-radius: 14px;
+      font-size: 12px;
+    }
+
+    .remove:hover {
+      background: linear-gradient(145deg, rgba(134, 25, 143, 0.45), rgba(74, 20, 96, 0.55));
+      border-color: rgba(232, 121, 249, 0.5);
+    }
+
+
+    .foot {
+      color:#666;
+      font-size:11px;
+      text-align:center;
+      margin-top:17px;
+    }
+
+    .hidden { display:none !important; }
+
+    @media(max-width:380px) {
+      .panel { padding:18px; }
+      .score { font-size:27px; }
+    }
+        .heart-particle {
+      position: fixed;
+      bottom: -20px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 9999;
+      animation: floatUp 2.2s ease-out forwards;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: min(100%, 380px);
+      background:
+        linear-gradient(#141414, #141414) padding-box,
+        linear-gradient(135deg, #7c3aed 0%, #9333ea 68%, #2563eb 100%) border-box;
+      border: 1.5px solid transparent;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-actions .primary {
+      margin-top: 0;
+    }
+
+    .history-panel {
+      position: fixed;
+      top: 24px;
+      right: 160px;
+      width: 310px;
+      max-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(#141414, #141414) padding-box,
+        linear-gradient(135deg, #7c3aed 0%, #9333ea 68%, #2563eb 100%) border-box;
+      border: 1.5px solid transparent;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+      z-index: 100;
+    }
+
+    .history-list {
+      margin-top: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      color: #e5e7eb;
+    }
+
+    .history-item strong.gain { color: #c4b5fd; }
+    .history-item strong.loss { color: #f5d0fe; }
+
+    @media (max-width: 1120px) {
+      .history-panel {
+        position: static;
+        width: min(100%, 460px);
+        max-height: 320px;
+        margin-top: 18px;
+      }
+    }
+
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-85vh) scale(1.3) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+  </style>
 </head>
 
 <body>
@@ -16,6 +364,7 @@
     <h1>Good Kitty Points</h1>
   </header>
 
+  <!-- LOGIN -->
   <section id="loginPanel" class="panel">
     <div style="font-weight:700;font-size:17px">Entrar</div>
     <div class="sub">Acesse sua conta.</div>
@@ -42,6 +391,7 @@
     </form>
   </section>
 
+
   <section id="appPanel" class="panel hidden">
 
     <div class="topline">
@@ -57,7 +407,8 @@
       </button>
     </div>
 
-    <div class="scores">
+    
+        <div class="scores">
 
       <div class="scorebox">
         <div class="scorelabel">🐈‍⬛ THAY</div>
@@ -72,6 +423,7 @@
       </div>
 
     </div>
+
 
     <div class="section" id="actionTitle">
       DAR PONTOS
@@ -92,7 +444,6 @@
   <div class="foot">GOOD KITTY POINTS · 🖤</div>
 
 </main>
-
 <aside id="historyPanel" class="history-panel hidden">
   <div style="font-weight:700; font-size:13px; color:#ddd6fe; letter-spacing:.08em;">
     📜 HISTÓRICO
@@ -109,6 +460,7 @@
 
     <form id="reasonForm">
       <input id="reasonInput"
+        
         maxlength="90"
         required>
 
@@ -120,32 +472,375 @@
   </div>
 </div>
 
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyCy1O2amEjF52UkHpgQfUn1yQdSraOC6E0",
-    authDomain: "://firebaseapp.com",
-    projectId: "tharcy-73433",
-    storageBucket: "tharcy-73433.firebasestorage.app",
-    messagingSenderId: "545847693648",
-    appId: "1:545847693648:web:4051d20eb775520a7e9c55",
-    measurementId: "G-Q3MT7R99B5"
-  };
 
-  firebase.initializeApp(firebaseConfig);
 
-  const auth = firebase.auth();
-  const db = firebase.firestore();
+const firebaseConfig = {
+  apiKey: "AIzaSyCy1O2amEjF52UkHpgQfUn1yQdSraOC6E0",
+  authDomain: "tharcy-73433.firebaseapp.com",
+  projectId: "tharcy-73433",
+  storageBucket: "tharcy-73433.firebasestorage.app",
+  messagingSenderId: "545847693648",
+  appId: "1:545847693648:web:4051d20eb775520a7e9c55",
+  measurementId: "G-Q3MT7R99B5"
+};
 
-  const aliases = {
-    thay: 'thay@goodkittypoints.app',
-    marcy: 'marcy@goodkittypoints.app'
-  };
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+
+const aliases = {
+  thay: 'thay@goodkittypoints.app',
+  marcy: 'marcy@goodkittypoints.app'
+};
+
+
+const loginPanel = document.getElementById('loginPanel');
+const appPanel = document.getElementById('appPanel');
+const loginError = document.getElementById('loginError');
+const appError = document.getElementById('appError');
+
+const thayScore = document.getElementById('thayScore');
+const marcyScore = document.getElementById('marcyScore');
+
+let currentUser = null;
+let currentName = '';
+let targetName = '';
+let unsubscribeScores = [];
+
+function formatPoints(value) {
+  return Number(value || 0).toLocaleString('pt-BR');
+}
+
+function friendlyError(error) {
+  if (
+    error.code === 'auth/invalid-credential' ||
+    error.code === 'auth/wrong-password' ||
+    error.code === 'auth/user-not-found'
+  ) {
+    return 'Nome ou senha incorretos.';
+  }
+
+  if (error.code === 'permission-denied') {
+    return 'Acesso negado. Confira as regras do Firestore.';
+  }
+
+  if (error.code === 'auth/too-many-requests') {
+    return 'Muitas tentativas. Tente novamente mais tarde.';
+  }
+
+  return error.message || 'Não foi possível concluir a operação.';
+}
+
+
+let pendingAmount = null;
+let unsubscribeHistory = null;
+
+function showLogin() {
+  stopListeners();
+  loginPanel.classList.remove('hidden');
+  appPanel.classList.add('hidden');
+  document.getElementById('historyPanel').classList.add('hidden');
+  currentUser = null;
+  currentName = '';
+  targetName = '';
+}
+
+function showApp() {
+  loginPanel.classList.add('hidden');
+  appPanel.classList.remove('hidden');
+  document.getElementById('historyPanel').classList.remove('hidden');
+
+  const displayNameEl = document.getElementById('displayName');
+  const actionTitleEl = document.getElementById('actionTitle');
+  const removeTitleEl = document.getElementById('removeTitle');
+
+  if (displayNameEl) {
+    displayNameEl.textContent =
+      currentName.charAt(0).toUpperCase() + currentName.slice(1);
+  }
+  if (actionTitleEl) {
+    actionTitleEl.textContent =
+      '💜 DAR PONTOS PRO SEU GATINHO';
+  }
+  if (removeTitleEl) {
+    removeTitleEl.textContent =
+      '💔 REMOVER PONTOS DO SEU AMOR :(';
+  }
+}
+
+function stopListeners() {
+  unsubscribeScores.forEach(unsubscribe => unsubscribe());
+  unsubscribeScores = [];
+  if (unsubscribeHistory) {
+    unsubscribeHistory();
+    unsubscribeHistory = null;
+  }
+}
+
+function listenScores() {
+  stopListeners();
+
+  function listenTo(name, element, statusElement) {
+    const ref = db.collection('scores').doc(name);
+
+    const unsubscribe = ref.onSnapshot(
+      snapshot => {
+        const points = snapshot.exists ? Number(snapshot.data().points || 0) : 0;
+        element.textContent = formatPoints(points);
+
+        if (statusElement) {
+          statusElement.textContent = points > 10 ? 'bom gatinho' : 'gatinho mal';
+        }
+      },
+      error => {
+        appError.textContent = friendlyError(error);
+      }
+    );
+
+    unsubscribeScores.push(unsubscribe);
+  }
+
+  listenTo('thay', thayScore, document.getElementById('thayStatus'));
+  listenTo('marcy', marcyScore, document.getElementById('marcyStatus'));
+
+  unsubscribeHistory = db.collection('history')
+    .orderBy('createdAt', 'desc')
+    .limit(30)
+    .onSnapshot(snapshot => {
+      const list = document.getElementById('historyList');
+      if (!list) return;
+
+      if (snapshot.empty) {
+        list.innerHTML = '<div style="color:#777; font-size:12px;">Nenhum registro ainda.</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const isGain = data.amount > 0;
+        const abs = Math.abs(data.amount);
+        const sinal = isGain ? `+${data.amount}` : `${data.amount}`;
+        const palavra = abs === 1 ? 'ponto' : 'pontos';
+        const acao = isGain ? 'ganhou' : 'perdeu';
+
+        const item = document.createElement('div');
+        item.className = 'history-item';
+
+        const bold = document.createElement('strong');
+        bold.className = isGain ? 'gain' : 'loss';
+        bold.textContent = `${data.target} ${acao} ${sinal} ${palavra}`;
+
+        item.appendChild(bold);
+        item.appendChild(document.createTextNode(` = ${data.reason}`));
+        list.appendChild(item);
+      });
+    }, error => {
+      console.error('Erro no histórico:', error);
+    });
+}
+
+auth.onAuthStateChanged(user => {
+  if (!user) {
+    showLogin();
+    return;
+  }
+
+  const email = (user.email || '').toLowerCase();
+
+  if (email === aliases.thay) {
+    currentName = 'thay';
+    targetName = 'marcy';
+  } else if (email === aliases.marcy) {
+    currentName = 'marcy';
+    targetName = 'thay';
+  } else {
+    auth.signOut();
+    return;
+  }
+
+  currentUser = user;
+  appError.textContent = '';
+  showApp();
+  listenScores();
+});
+
+document.getElementById('loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  loginError.textContent = '';
+
+  const name = document.getElementById('username').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+
+  if (!aliases[name]) {
+    loginError.textContent = 'Orra mor errou seu nome.';
+    return;
+  }
+
+  const button = document.getElementById('loginButton');
+  button.disabled = true;
+
+  try {
+    await auth.signInWithEmailAndPassword(aliases[name], password);
+  } catch (error) {
+    loginError.textContent = friendlyError(error);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById('logoutButton').addEventListener('click', async () => {
+  await auth.signOut();
+});
+
+function spawnHearts(amount) {
+  const isPositive = amount > 0;
+  const abs = Math.abs(amount);
+
+  const emojis = isPositive
+    ? ['💜', '💙', '🐈', '🐈‍⬛', '💕']
+    : ['💔', '🐈‍⬛'];
+
+  let count = 8;
+  let maxDelay = 0.3;
+  let extraSize = 0;
+
+  if (abs >= 1000) {
+    count = 85;
+    maxDelay = 1.2;
+    extraSize = 10;
+  } else if (abs >= 100) {
+    count = 40;
+    maxDelay = 0.7;
+    extraSize = 5;
+  } else if (abs >= 50) {
+    count = 24;
+    maxDelay = 0.5;
+  } else if (abs >= 10) {
+    count = 14;
+    maxDelay = 0.4;
+  }
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart-particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 95 + 'vw';
+    el.style.fontSize = (18 + extraSize + Math.random() * 14) + 'px';
+    el.style.animationDelay = (Math.random() * maxDelay) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+}
+
+function openReasonModal(amount) {
+  pendingAmount = amount;
+  const modal = document.getElementById('reasonModal');
+  const title = document.getElementById('modalTitle');
+  const sub = document.getElementById('modalSub');
+  const input = document.getElementById('reasonInput');
+
+  const sinal = amount > 0 ? `+${amount}` : `${amount}`;
+  title.textContent = `${sinal} pontos para ${targetName}`;
+  sub.textContent = amount > 0
+    ? 'Por que merece ganhar pontos? 💜'
+    : 'O que aprontou para perder pontos? 💔';
+
+  input.value = '';
+  modal.classList.remove('hidden');
+  setTimeout(() => input.focus(), 50);
+}
+
+document.getElementById('cancelReasonBtn').addEventListener('click', () => {
+  pendingAmount = null;
+  document.getElementById('reasonModal').classList.add('hidden');
+});
+
+document.getElementById('reasonForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (pendingAmount === null) return;
+
+  const reason = document.getElementById('reasonInput').value.trim();
+  if (!reason) return;
+
+  const amountToApply = pendingAmount;
+  pendingAmount = null;
+  document.getElementById('reasonModal').classList.add('hidden');
+
+  await changePoints(amountToApply, reason);
+});
+
+async function changePoints(amount, reason) {
+  if (!currentUser || !targetName) return;
+  appError.textContent = '';
+
+  const buttons = document.querySelectorAll('#addGrid button, #removeGrid button');
+  buttons.forEach(button => button.disabled = true);
+
+  try {
+    const ref = db.collection('scores').doc(targetName);
+
+    await db.runTransaction(async transaction => {
+      const snapshot = await transaction.get(ref);
+      const oldPoints = snapshot.exists ? Number(snapshot.data().points || 0) : 0;
+      const newPoints = oldPoints + amount;
+
+      if (!Number.isSafeInteger(newPoints)) {
+        throw new Error('Pontuação máxima permitida atingida.');
+      }
+
+      transaction.set(ref, { points: newPoints });
+    });
+
+    await db.collection('history').add({
+      target: targetName,
+      amount: amount,
+      reason: reason,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    spawnHearts(amount);
+  } catch (error) {
+    appError.textContent = friendlyError(error);
+  } finally {
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+
+function makeButtons(targetId, values, className, sign) {
+  const container = document.getElementById(targetId);
+  if (!container) return;
+
+  values.forEach(value => {
+    const button = document.createElement('button');
+    const amount = sign * value;
+
+    button.className = className;
+    button.type = 'button';
+    button.textContent =
+      (amount > 0 ? '+' : '') +
+      amount +
+      (Math.abs(amount) === 1 ? ' Good Kitty Point' : ' Good Kitty Points') +
+      (amount > 0 ? ' :)' : ' :(');
+
+    button.addEventListener('click', () => {
+      openReasonModal(amount);
+    });
+
+    container.appendChild(button);
+  });
+}
+
+makeButtons('addGrid', [1, 10, 50, 100, 1000], 'add', 1);
+makeButtons('removeGrid', [1, 10, 50, 100, 1000], 'remove', -1);
 </script>
-
-<script src="app.js"></script>
 </body>
 </html>
