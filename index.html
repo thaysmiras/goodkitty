@@ -584,8 +584,7 @@ function makeButtons(targetId, values, className, sign) {
       amount +
       (Math.abs(amount) === 1
         ? ' Good Kitty Point'
-        : ' Good Kitty Points') + // <-- FALTAVA ESTE "+" AQUI
-      (amount > 0 ? ' :)' : ' :(');
+        : ' Good Kitty Points');
 
     button.addEventListener('click', () => {
       changePoints(amount);
@@ -597,6 +596,20 @@ function makeButtons(targetId, values, className, sign) {
 
 }
 
+
+makeButtons(
+  'addGrid',
+  [1, 10, 50, 100, 1000],
+  'add',
+  1
+);
+
+makeButtons(
+  'removeGrid',
+  [1, 10, 50, 100, 1000],
+  'remove',
+  -1
+);
 
 </script>
 </body>
