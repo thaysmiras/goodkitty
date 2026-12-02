@@ -569,24 +569,23 @@ function spawnHearts(amount) {
     ? ['💜', '💙', '🐈', '🐈‍⬛', '💕']
     : ['💔', '🐈‍⬛'];
 
-  // Define a intensidade da chuva conforme os pontos
-  let count = 8;      // Padrão para 1 ponto (discreto)
+  let count = 8;
   let maxDelay = 0.3;
   let extraSize = 0;
 
   if (abs >= 1000) {
-    count = 85;       // Explosão gigante para 1.000 pontos!
-    maxDelay = 1.2;   // Dura mais tempo caindo/subindo
-    extraSize = 10;   // Emojis maiores
+    count = 85;
+    maxDelay = 1.2;
+    extraSize = 10;
   } else if (abs >= 100) {
-    count = 40;       // Chuva bem cheia para 100 pontos
+    count = 40;
     maxDelay = 0.7;
     extraSize = 5;
   } else if (abs >= 50) {
-    count = 24;       // Chuva média para 50 pontos
+    count = 24;
     maxDelay = 0.5;
   } else if (abs >= 10) {
-    count = 14;       // Chuva leve para 10 pontos
+    count = 14;
     maxDelay = 0.4;
   }
 
@@ -602,80 +601,50 @@ function spawnHearts(amount) {
   }
 }
 
-
-
-
 async function changePoints(amount) {
-
   if (!currentUser || !targetName) return;
-
   appError.textContent = '';
 
-  const buttons = document.querySelectorAll(
-    '#addGrid button, #removeGrid button'
-  );
-
+  const buttons = document.querySelectorAll('#addGrid button, #removeGrid button');
   buttons.forEach(button => button.disabled = true);
 
   try {
-
-
     const ref = db.collection('scores').doc(targetName);
 
     await db.runTransaction(async transaction => {
-
       const snapshot = await transaction.get(ref);
-
-      const oldPoints = snapshot.exists
-        ? Number(snapshot.data().points || 0)
-        : 0;
-
+      const oldPoints = snapshot.exists ? Number(snapshot.data().points || 0) : 0;
       const newPoints = oldPoints + amount;
 
       if (!Number.isSafeInteger(newPoints)) {
         throw new Error('Pontuação máxima permitida atingida.');
       }
 
-      transaction.set(ref, {
-        points: newPoints
-      });
-
+      transaction.set(ref, { points: newPoints });
     });
 
-    spawnHearts(amount > 0);
-
+    spawnHearts(amount);
   } catch (error) {
-
     appError.textContent = friendlyError(error);
-
   } finally {
-
     buttons.forEach(button => button.disabled = false);
-
   }
-
 }
 
-
 function makeButtons(targetId, values, className, sign) {
-
   const container = document.getElementById(targetId);
+  if (!container) return;
 
   values.forEach(value => {
-
     const button = document.createElement('button');
-
     const amount = sign * value;
 
     button.className = className;
     button.type = 'button';
-
     button.textContent =
       (amount > 0 ? '+' : '') +
       amount +
-      (Math.abs(amount) === 1
-        ? ' Good Kitty Point'
-        : ' Good Kitty Points') + 
+      (Math.abs(amount) === 1 ? ' Good Kitty Point' : ' Good Kitty Points') +
       (amount > 0 ? ' :)' : ' :(');
 
     button.addEventListener('click', () => {
@@ -683,26 +652,11 @@ function makeButtons(targetId, values, className, sign) {
     });
 
     container.appendChild(button);
-
   });
-
 }
 
-
-makeButtons(
-  'addGrid',
-  [1, 10, 50, 100, 1000],
-  'add',
-  1
-);
-
-makeButtons(
-  'removeGrid',
-  [1, 10, 50, 100, 1000],
-  'remove',
-  -1
-);
-
+makeButtons('addGrid', [1, 10, 50, 100, 1000], 'add', 1);
+makeButtons('removeGrid', [1, 10, 50, 100, 1000], 'remove', -1);
 </script>
 </body>
 </html>
