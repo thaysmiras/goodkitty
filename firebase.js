@@ -8,10 +8,14 @@ const firebaseConfig = {
     measurementId: "G-Q3MT7R99B5"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+} else {
+    console.error("As bibliotecas do Firebase não carregaram antes do firebase.js!");
+}
 
-const auth = firebase.auth();
-const db = firebase.firestore();
+const auth = typeof firebase !== 'undefined' ? firebase.auth() : null;
+const db = typeof firebase !== 'undefined' ? firebase.firestore() : null;
 
 const aliases = {
     thay: 'thay@goodkittypoints.app',
