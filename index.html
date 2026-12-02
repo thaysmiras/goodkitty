@@ -623,6 +623,7 @@ async function changePoints(amount) {
 
     });
 
+    spawnHearts(amount > 0);
 
   } catch (error) {
 
@@ -655,7 +656,8 @@ function makeButtons(targetId, values, className, sign) {
       amount +
       (Math.abs(amount) === 1
         ? ' Good Kitty Point'
-        : ' Good Kitty Points');
+        : ' Good Kitty Points') + 
+      (amount > 0 ? ' :)' : ' :(');
 
     button.addEventListener('click', () => {
       changePoints(amount);
