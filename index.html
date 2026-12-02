@@ -326,21 +326,22 @@
     </div>
 
     
-    <div class="scores">
+        <div class="scores">
 
       <div class="scorebox">
         <div class="scorelabel">🐈 THAY</div>
         <div id="thayScore" class="score">0</div>
-        <div class="unit">GOOD KITTY POINTS</div>
+        <div id="thayStatus" class="unit">gatinho mal</div>
       </div>
 
       <div class="scorebox">
-        <div class="scorelabel">🐈‍ MARCY</div>
+        <div class="scorelabel">🐈‍⬛ MARCY</div>
         <div id="marcyScore" class="score">0</div>
-        <div class="unit">GOOD KITTY POINTS</div>
+        <div id="marcyStatus" class="unit">gatinho mal</div>
       </div>
 
     </div>
+
 
     <!-- BOTÕES PARA A OUTRA PESSOA -->
     <div class="section" id="actionTitle">
@@ -479,16 +480,17 @@ function stopListeners() {
 function listenScores() {
   stopListeners();
 
-  function listenTo(name, element) {
+  function listenTo(name, element, statusElement) {
     const ref = db.collection('scores').doc(name);
 
     const unsubscribe = ref.onSnapshot(
       snapshot => {
-        const points = snapshot.exists
-          ? snapshot.data().points
-          : 0;
-
+        const points = snapshot.exists ? Number(snapshot.data().points || 0) : 0;
         element.textContent = formatPoints(points);
+
+        if (statusElement) {
+          statusElement.textContent = points > 10 ? 'bom gatinho' : 'gatinho mal';
+        }
       },
       error => {
         appError.textContent = friendlyError(error);
@@ -498,9 +500,10 @@ function listenScores() {
     unsubscribeScores.push(unsubscribe);
   }
 
-  listenTo('thay', thayScore);
-  listenTo('marcy', marcyScore);
+  listenTo('thay', thayScore, document.getElementById('thayStatus'));
+  listenTo('marcy', marcyScore, document.getElementById('marcyStatus'));
 }
+
 
 
 auth.onAuthStateChanged(user => {
