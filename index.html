@@ -651,7 +651,54 @@ function listenScores() {
       }
     );
 
-    unsubscribeScores.push(unsubscribe);
+      unsubscribeHistory = db.collection('history')
+    .orderBy('createdAt', 'desc')
+    .limit(30)
+    .onSnapshot(snapshot => {
+      const list = document.getElementById('historyList');
+      if (!list) return;
+
+      if (snapshot.empty) {
+        list.innerHTML = '<div style="color:#777; font-size:12px;">Nenhum registro ainda.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const isGain = data.amount > 0;
+        const abs = Math.abs(data.amount);
+        const sinal = isGain ? `+${data.amount}` : `${data.amount}`;
+        const palavra = abs === 1 ? 'ponto' : 'pontos';
+        const acao = isGain ? 'ganhou' : 'perdeu';
+        let dateText = '';
+        if (data.createdAt && typeof data.createdAt.toDate === 'function') {
+          const d = data.createdAt.toDate();
+          const dia = String(d.getDate()).padStart(2, '0');
+          const mes = String(d.getMonth() + 1).padStart(2, '0');
+          dateText = `(${dia}/${mes})`;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'history-item';
+
+        const bold = document.createElement('strong');
+        bold.className = isGain ? 'gain' : 'loss';
+        bold.textContent = `${data.target} ${acao} ${sinal} ${palavra}`;
+
+        const dateSpan = document.createElement('span');
+        dateSpan.className = 'history-date';
+        dateSpan.textContent = dateText;
+
+        item.appendChild(bold);
+        item.appendChild(document.createTextNode(` = ${data.reason}`));
+        if (dateText) item.appendChild(dateSpan);
+
+        list.appendChild(item);
+      });
+    }, error => {
+      console.error('Erro no histórico:', error);
+    });
+
   }
 
   listenTo('thay', thayScore, document.getElementById('thayStatus'));
