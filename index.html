@@ -563,6 +563,8 @@ let currentUser = null;
 let currentName = '';
 let targetName = '';
 let unsubscribeScores = [];
+let pendingAmount = null;
+let unsubscribeHistory = null;
 
 function formatPoints(value) {
   return Number(value || 0).toLocaleString('pt-BR');
@@ -587,10 +589,6 @@ function friendlyError(error) {
 
   return error.message || 'Não foi possível concluir a operação.';
 }
-
-
-let pendingAmount = null;
-let unsubscribeHistory = null;
 
 function showLogin() {
   stopListeners();
@@ -646,7 +644,7 @@ function listenScores() {
         element.textContent = formatPoints(points);
 
         if (statusElement) {
-          statusElement.textContent = points > 10 ? 'Bom gatinho' : 'Gatinho mal';
+          statusElement.textContent = points > 10 ? 'bom gatinho' : 'gatinho mal';
         }
       },
       error => {
@@ -712,15 +710,6 @@ function listenScores() {
       console.error('Erro no histórico:', error);
     });
 }
-
-  listenTo('thay', thayScore, document.getElementById('thayStatus'));
-  listenTo('marcy', marcyScore, document.getElementById('marcyStatus'));
-
-  unsubscribeHistory = db.collection('history')
-    .orderBy('createdAt', 'desc')
-    .limit(30)
-    
-
 
 auth.onAuthStateChanged(user => {
   if (!user) {
@@ -912,18 +901,17 @@ function makeButtons(targetId, values, className, sign) {
     container.appendChild(button);
   });
 }
-const toggleDatesBtn = document.getElementById('toggleDatesBtn');
-if (toggleDatesBtn) {
-  toggleDatesBtn.addEventListener('click', () => {
-    const panel = document.getElementById('historyPanel');
-    panel.classList.toggle('show-dates');
-    toggleDatesBtn.classList.toggle('active');
-  });
-}
-
 
 makeButtons('addGrid', [1, 10, 50, 100, 1000], 'add', 1);
 makeButtons('removeGrid', [1, 10, 50, 100, 1000], 'remove', -1);
+const toggleDatesBtn = document.getElementById('toggleDatesBtn');
+if (toggleDatesBtn) {
+toggleDatesBtn.addEventListener('click', () => {
+const panel = document.getElementById('historyPanel');
+panel.classList.toggle('show-dates');
+toggleDatesBtn.classList.toggle('active');
+});
+}
 </script>
 </body>
 </html>
