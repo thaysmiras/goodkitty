@@ -931,6 +931,15 @@ function makeButtons(targetId, values, className, sign) {
     container.appendChild(button);
   });
 }
+const toggleDatesBtn = document.getElementById('toggleDatesBtn');
+if (toggleDatesBtn) {
+  toggleDatesBtn.addEventListener('click', () => {
+    const panel = document.getElementById('historyPanel');
+    panel.classList.toggle('show-dates');
+    toggleDatesBtn.classList.toggle('active');
+  });
+}
+
 
 makeButtons('addGrid', [1, 10, 50, 100, 1000], 'add', 1);
 makeButtons('removeGrid', [1, 10, 50, 100, 1000], 'remove', -1);
