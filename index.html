@@ -310,6 +310,40 @@
       z-index: 100;
       transform: translateY(-50%)
     }
+    .history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-toggle {
+  padding: 5px 9px;
+  font-size: 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: rgba(124, 58, 237, 0.15);
+  color: #ddd6fe;
+}
+
+.date-toggle.active {
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 65%, #2563eb 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.history-date {
+  display: none;
+  font-size: 11px;
+  color: #93c5fd;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.history-panel.show-dates .history-date {
+  display: inline;
+}
+
 
     .history-list {
       margin-top: 12px;
